@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ product.name }}</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image %}
+                <img src="{{ asset('uploads/images/' ~ product.image) }}" alt="{{ product.name }}" class="img-fluid rounded">
+            {% else %}
+                <p class="text-muted">Aucune image disponible</p>
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            <h4 class="text-success">{{ product.price }} €</h4>
+            <p><strong>Description :</strong></p>
+            <p>{{ product.description }}</p>
+            <p><strong>Stock disponible :</strong> {{ product.stock }}</p>
+
+            <a href="{{ path('cart_add', { id: product.id }) }}" class="btn btn-primary mt-3">Ajouter au panier</a>
+            <a href="{{ path('public_product_index') }}" class="btn btn-secondary mt-3">← Retour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

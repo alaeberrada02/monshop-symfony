@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon email{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Modifier mon email</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.email) }}
+        <button type="submit" class="btn btn-primary mt-3">Valider</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

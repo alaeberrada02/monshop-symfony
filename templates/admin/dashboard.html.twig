@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Espace administrateur</h1>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card border-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Gérer les produits</h5>
+                        <p class="card-text">Ajouter, modifier ou supprimer des produits.</p>
+                        <a href="{{ path('product_index') }}" class="btn btn-primary">Voir les produits</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Tu peux ajouter d'autres cartes ici (utilisateurs, commandes, etc.) -->
+        </div>
+    </div>
+{% endblock %}

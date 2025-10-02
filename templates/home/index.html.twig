@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+{% block title %}Bienvenue chez MonShop{% endblock %}
+
+{% block body %}
+<div class="p-5 text-center bg-light rounded-3 shadow-sm">
+  <h1 class="display-6 fw-bold">Bienvenue 👋</h1>
+  <p class="lead">Des produits simples pour une démo claire.</p>
+  <a href="{{ path('public_product_index') }}" class="btn btn-primary btn-lg mt-2">Voir tous les produits</a>
+</div>
+
+<div class="mt-5">
+  <h2 class="mb-3">Produits récents</h2>
+
+  {% if products is not empty %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for product in products %}
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <img
+              src="{{ product.image ? asset('uploads/images/' ~ product.image) : asset('uploads/images/placeholder.jpg') }}"
+              class="card-img-top" alt="{{ product.name }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">
+                {{ product.description|length > 100 ? product.description|slice(0, 100) ~ '…' : product.description }}
+              </p>
+              <p class="fw-bold mb-0">{{ product.price|number_format(2, ',', ' ') }} €</p>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+              <div class="d-grid gap-2">
+                <a href="{{ path('public_product_show', { id: product.id }) }}" class="btn btn-outline-primary">Voir</a>
+                <a href="{{ path('cart_add', { id: product.id }) }}" class="btn btn-primary">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if app.user %}
+      <div class="text-end mt-3">
+        <a href="{{ path('order_summary') }}" class="btn btn-success">Passer la commande</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="text-center">Aucun produit disponible pour le moment.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Codes promo{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>🎁 Codes promotionnels</h1>
+
+    <a href="{{ path('admin_promotion_new') }}" class="btn btn-success my-3">➕ Ajouter un code</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Réduction</th>
+                <th>Expire le</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for promo in promotions %}
+                <tr>
+                    <td>{{ promo.code }}</td>
+                    <td>{{ promo.discount }}%</td>
+                    <td>
+                        {% if promo.expiresAt %}
+                            {{ promo.expiresAt|date('d/m/Y H:i') }}
+                        {% else %}
+                            Aucun
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ path('admin_promotion_edit', {id: promo.id}) }}" class="btn btn-sm btn-primary">✏️ Modifier</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

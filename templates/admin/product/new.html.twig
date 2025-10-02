@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un produit{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">Créer un nouveau produit</h1>
+
+    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        <div class="mb-3">
+            {{ form_row(form.name) }}
+        </div>
+        <div class="mb-3">
+            {{ form_row(form.price) }}
+        </div>
+        <div class="mb-3">
+            {{ form_row(form.description) }}
+        </div>
+        <div class="mb-3">
+            {{ form_row(form.stock) }}
+        </div>
+        <div class="mb-3">
+            {{ form_row(form.imageFile) }}
+        </div>
+        <button type="submit" class="btn btn-success">Créer</button>
+        <a href="{{ path('product_index') }}" class="btn btn-secondary ms-2">← Retour à la liste</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

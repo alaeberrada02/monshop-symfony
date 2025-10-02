@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier commande #{{ order.id }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>✏️ Modifier la commande #{{ order.id }}</h1>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="status" class="form-label">Statut :</label>
+            <select name="status" id="status" class="form-select">
+                {% for s in statusList %}
+                    <option value="{{ s }}" {% if s == order.status %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn btn-success">Mettre à jour</button>
+        <a href="{{ path('admin_order_index') }}" class="btn btn-secondary ms-2">Retour</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commandes clients{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">📦 Toutes les commandes</h1>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                    <td>{{ order.user.email }}</td>
+                    <td>{{ order.total }} €</td>
+                    <td>{{ order.status }}</td>
+                    <td>
+                        <a href="{{ path('admin_order_edit', {id: order.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

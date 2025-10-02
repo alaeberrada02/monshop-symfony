@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commande{% endblock %}
+{% block body %}
+<h1 class="mb-4">Résumé de commande</h1>
+{% if items is empty %}
+  <div class="alert alert-info">Votre panier est vide.</div>
+  <a class="btn btn-outline-primary" href="{{ path('public_product_index') }}">Voir les produits</a>
+{% else %}
+  <table class="table align-middle">
+    <thead><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>Sous-total</th></tr></thead>
+    <tbody>
+    {% for line in items %}
+      <tr>
+        <td>{{ line.product.name }}</td>
+        <td>{{ line.qty }}</td>
+        <td>{{ line.product.price|number_format(2, ',', ' ') }} €</td>
+        <td>{{ line.subtotal|number_format(2, ',', ' ') }} €</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="text-end fs-5 fw-bold">Total : {{ total|number_format(2, ',', ' ') }} €</p>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ path('cart_index') }}">Retour panier</a>
+    <a class="btn btn-success ms-auto" href="{{ path('order_confirm') }}">Confirmer la commande</a>
+  </div>
+{% endif %}
+{% endblock %}

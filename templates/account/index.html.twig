@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+<h1 class="mb-3">Mon compte</h1>
+<p class="text-muted">Connecté en tant que {{ app.user.email }}</p>
+
+<div class="row g-3">
+  <div class="col-12 col-md-6">
+    <a class="btn btn-outline-primary w-100" href="{{ path('app_account_email') }}">Modifier mon email</a>
+  </div>
+  <div class="col-12 col-md-6">
+    <a class="btn btn-outline-secondary w-100" href="{{ path('app_account_password') }}">Modifier mon mot de passe</a>
+  </div>
+</div>
+
+<hr class="my-4">
+
+<h2 class="h5">Mes commandes</h2>
+{% set list = orders is defined and orders is not null ? orders : [] %}
+{% if list is empty %}
+  <div class="alert alert-info">Aucune commande pour le moment (démo).</div>
+  <a class="btn btn-success" href="{{ path('order_summary') }}">Passer une commande</a>
+{% else %}
+  <table class="table align-middle">
+    <thead><tr><th>#</th><th>Date</th><th>Total</th><th>Statut</th></tr></thead>
+    <tbody>
+    {% for order in list %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+        <td>{{ order.total|number_format(2, ',', ' ') }} €</td>
+        <td>{{ order.status ?? '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}
